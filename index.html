@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Binson SR — THE 4x4 PACKAGE</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #000000;
+  --surface: #0A0A0A;
+  --card: #131313;
+  --border: #1F1F1F;
+  --border-bright: #2A2A2A;
+  --white: #FFFFFF;
+  --grey: #6A6A6A;
+  --light: #B5B5B5;
+  --green: #4ADE6B;
+  --green-bright: #5FE87E;
+  --green-soft: rgba(74,222,107,0.12);
+  --r: 20px;
+  --r-sm: 12px;
+  --r-btn: 100px;
+}
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+* { -webkit-tap-highlight-color: transparent; }
+html, body { -webkit-overflow-scrolling: touch; overscroll-behavior-y: none; }
+img, video { max-width: 100%; height: auto; }
+button, a { touch-action: manipulation; }
+body { background: var(--bg); color: var(--white); font-family: 'Inter', sans-serif; overflow-x: hidden; line-height: 1.6; font-weight: 500; position: relative; }
+nav, .hero, .stats, section, footer, .final-sec { position: relative; z-index: 2; }
+.hero-left, .hero-right, .sc, .price-card, .form-card, .cal-wrap, .vid-card, .pnc, .shoot-card, .how-card, .contact-card, .faq-item { position: relative; z-index: 2; }
+
+/* NAV */
+nav {
+  position: fixed; top: 12px; left: 50%; transform: translateX(-50%);
+  z-index: 100; width: calc(100% - 48px); max-width: 1240px;
+  background: rgba(0,0,0,0.85); backdrop-filter: blur(20px);
+  border: 1px solid var(--border-bright); border-radius: var(--r-btn);
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 14px 0 28px; height: 60px;
+}
+.logo { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; }
+.logo span { font-weight: 300; color: var(--grey); }
+.nav-right { display: flex; align-items: center; gap: 26px; }
+.nav-link { font-size: 13px; font-weight: 500; color: var(--grey); text-decoration: none; transition: color 0.2s; }
+.nav-link:hover { color: var(--white); }
+.nav-cta { background: var(--green); color: #000; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; padding: 11px 24px; border-radius: var(--r-btn); text-decoration: none; transition: background 0.2s; text-transform: none; }
+.nav-cta:hover { background: var(--green-bright); }
+
+/* HERO */
+.hero { min-height: 100vh; padding: 110px 24px 24px; display: grid; grid-template-columns: 52% 48%; gap: 16px; max-width: 1320px; margin: 0 auto; }
+.hero-left {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 64px 56px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--r);
+  overflow: hidden;
+}
+.hero-left > * { position: relative; z-index: 1; }
+.eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green); margin-bottom: 32px; display: flex; align-items: center; gap: 10px; }
+.eyebrow::before { content: ''; display: inline-block; width: 20px; height: 1px; background: var(--green); }
+.h1 { font-size: clamp(58px, 6.2vw, 92px); color: var(--white); font-weight: 900; letter-spacing: -0.045em; line-height: 0.9; }
+.h1-thin { font-size: clamp(58px, 6.2vw, 92px); font-weight: 900; letter-spacing: -0.045em; line-height: 0.9; color: var(--green); margin-bottom: 36px; }
+.hero-desc { font-size: 16px; font-weight: 500; color: var(--light); line-height: 1.8; max-width: 360px; margin-bottom: 36px; }
+.pills { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 42px; }
+.pill { font-size: 12px; font-weight: 600; color: var(--light); border: 1px solid var(--border-bright); padding: 7px 16px; border-radius: var(--r-btn); transition: all 0.2s; }
+.pill:hover { border-color: var(--green); color: var(--green); }
+.hero-btns { display: flex; gap: 10px; }
+.btn-w { background: var(--green); color: #000; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; padding: 16px 36px; border-radius: var(--r-btn); text-decoration: none; display: inline-block; transition: background 0.2s; text-transform: none; }
+.btn-w:hover { background: var(--green-bright); }
+.btn-g { background: transparent; color: var(--white); font-size: 13px; font-weight: 600; letter-spacing: 0.02em; padding: 16px 36px; border: 1px solid var(--border-bright); border-radius: var(--r-btn); text-decoration: none; display: inline-block; transition: all 0.2s; }
+.btn-g:hover { border-color: var(--green); color: var(--green); background: transparent; }
+.hero-right { position: relative; overflow: hidden; border-radius: var(--r); border: 1px solid var(--border); background: var(--surface); }
+.hero-photo { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+.hero-cap { position: absolute; bottom: 16px; left: 16px; right: 16px; background: rgba(0,0,0,0.78); backdrop-filter: blur(14px); border: 1px solid var(--border-bright); border-radius: var(--r-sm); padding: 20px 24px; color: var(--white); }
+.hc-name { font-size: 19px; font-weight: 800; letter-spacing: -0.02em; color: var(--white); }
+.hc-role { font-size: 13px; color: var(--light); margin-top: 2px; font-weight: 500; }
+.hc-links { display: flex; gap: 12px; margin-top: 12px; flex-wrap: wrap; }
+.hc-link { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; color: var(--light); text-decoration: none; transition: color 0.2s; font-weight: 600; }
+.hc-link:hover { color: var(--green); }
+
+/* CONTAINER */
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 24px; }
+
+/* STATS */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 16px auto 0; max-width: 1320px; padding: 0 24px; }
+.sc { padding: 36px 32px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); }
+.sc-n { font-size: 46px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; color: var(--white); }
+.sc-l { font-size: 11px; color: var(--grey); margin-top: 5px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+
+/* SECTION */
+section { padding: 96px 0 0; }
+.sec-label { font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--green); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+.sec-label::before { content: ''; display: inline-block; width: 20px; height: 1px; background: var(--green); }
+.sec-h { font-size: clamp(36px, 4vw, 58px); font-weight: 900; letter-spacing: -0.04em; line-height: 0.95; }
+.sec-h em { font-style: normal; color: var(--green); font-weight: 900; }
+
+/* WORK */
+.scroll-hint { font-size: 12px; color: var(--grey); margin-top: 12px; letter-spacing: 0.04em; font-weight: 500; }
+.vid-strip-wrap { margin-top: 44px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -ms-overflow-style: none; cursor: grab; -webkit-overflow-scrolling: touch; scroll-snap-type: x mandatory; padding-bottom: 4px; }
+.vid-strip-wrap::-webkit-scrollbar { display: none; }
+.vid-strip-wrap.grabbing { cursor: grabbing; }
+.vid-strip { display: flex; gap: 14px; padding-bottom: 4px; width: max-content; }
+.vid-card { position: relative; width: 200px; flex-shrink: 0; aspect-ratio: 9/16; overflow: hidden; background: var(--black); border-radius: var(--r); }
+.vid-card video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.5s ease; }
+.vid-card:hover video { transform: scale(1.04); }
+.vid-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 60%, rgba(0,0,0,0.3) 100%); border-radius: var(--r); pointer-events: none; }
+.vid-top { position: absolute; top: 16px; left: 16px; right: 16px; font-size: 13px; font-weight: 900; letter-spacing: -0.01em; line-height: 1.2; text-transform: uppercase; text-shadow: 0 1px 6px rgba(0,0,0,0.6); }
+.vid-bot { position: absolute; bottom: 14px; left: 16px; display: flex; align-items: center; gap: 5px; font-size: 11px; color: rgba(255,255,255,0.65); font-weight: 600; }
+.ig-link-wrap { display: flex; justify-content: center; gap: 10px; margin-top: 36px; flex-wrap: wrap; }
+.ig-sub { text-align: center; font-size: 12px; color: var(--grey); margin-top: 14px; font-weight: 500; letter-spacing: 0.04em; }
+.ig-link { display: inline-flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border-bright); color: var(--white); font-size: 13px; font-weight: 600; padding: 13px 28px; border-radius: var(--r-btn); text-decoration: none; transition: all 0.2s; }
+.ig-link:hover { background: var(--green); color: #000; border-color: var(--green); }
+
+/* WHAT WE SHOOT */
+.shoot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+.shoot-card { padding: 40px 30px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); transition: all 0.2s; }
+.shoot-card:hover { background: var(--card); transform: translateY(-3px); border-color: var(--green); }
+.shoot-num { font-size: 13px; font-weight: 800; letter-spacing: 0.15em; color: var(--green); margin-bottom: 16px; display: block; }
+.shoot-t { font-size: 18px; font-weight: 900; margin-bottom: 9px; color: var(--white); }
+.shoot-d { font-size: 14px; font-weight: 500; color: var(--light); line-height: 1.7; }
+
+/* PACKAGE */
+.pkg-nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; margin-bottom: 48px; }
+.pnc { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 32px 28px; }
+.pnc-n { font-size: 50px; font-weight: 900; letter-spacing: -0.04em; line-height: 1; color: var(--white); }
+.pnc-l { font-size: 11px; color: var(--grey); margin-top: 6px; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+.pkg-body { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
+.pkg-list { list-style: none; }
+.pkg-list li { display: flex; gap: 14px; align-items: flex-start; padding: 18px 0; border-bottom: 1px solid var(--border); font-size: 15px; font-weight: 500; color: var(--light); line-height: 1.55; }
+.pkg-list li::before { content: ''; width: 6px; height: 6px; background: var(--green); border-radius: 50%; flex-shrink: 0; margin-top: 9px; }
+
+/* PRICE CARD */
+.price-card { background: var(--card); border: 1px solid var(--green); color: var(--white); padding: 44px 40px; position: sticky; top: 90px; border-radius: var(--r); }
+.pc-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--light); margin-bottom: 12px; }
+.pc-title { font-size: 22px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 6px; color: var(--green); }
+.pc-price { font-size: 64px; font-weight: 900; letter-spacing: -0.05em; line-height: 1; color: var(--white); }
+.pc-per { font-size: 12px; color: var(--light); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 32px; margin-top: 4px; }
+.pc-row { display: flex; justify-content: space-between; padding: 13px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+.pc-lbl { color: var(--light); }
+.pc-val { font-weight: 700; color: var(--white); }
+.pc-btn { display: block; text-align: center; background: var(--green); color: #000; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; padding: 18px; border-radius: var(--r-btn); text-decoration: none; margin-top: 28px; transition: background 0.2s; text-transform: none; }
+.pc-btn:hover { background: var(--green-bright); }
+.pc-note { text-align: center; font-size: 12px; color: var(--light); margin-top: 10px; }
+
+/* HOW IT WORKS */
+.how-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 48px; }
+.how-card { padding: 40px 28px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); transition: all 0.2s; }
+.how-card:hover { background: var(--card); transform: translateY(-3px); border-color: var(--green); }
+.how-n { font-size: 42px; font-weight: 900; letter-spacing: -0.04em; color: var(--border); line-height: 1; margin-bottom: 20px; transition: color 0.2s; }
+.how-card:hover .how-n { color: var(--green); }
+.how-t { font-size: 15px; font-weight: 900; margin-bottom: 8px; color: var(--white); }
+.how-d { font-size: 13px; color: var(--light); line-height: 1.7; font-weight: 500; }
+
+/* BOOKING */
+.book-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 48px; align-items: start; }
+.cal-wrap { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 38px; }
+.cal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; }
+.cal-mname { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; color: var(--white); }
+.cal-btns { display: flex; gap: 6px; }
+.cal-btn { width: 36px; height: 36px; background: var(--card); border: 1px solid var(--border-bright); border-radius: 50%; color: var(--white); cursor: pointer; font-size: 12px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+.cal-btn:hover { background: var(--green); color: #000; border-color: var(--green); }
+.cal-wdays { display: grid; grid-template-columns: repeat(7, 1fr); margin-bottom: 6px; }
+.cal-wd { text-align: center; font-size: 10px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--grey); padding: 6px 0; }
+.cal-cells { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
+.cal-c { aspect-ratio: 1; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; cursor: pointer; border: 1px solid transparent; border-radius: 50%; transition: all 0.12s; color: var(--light); }
+.cal-c:hover:not(.x):not(.gone):not(.booked) { border-color: var(--green); color: var(--green); }
+.cal-c.x { cursor: default; pointer-events: none; color: transparent; }
+.cal-c.gone { color: var(--border-bright); cursor: not-allowed; }
+.cal-c.sel { background: var(--green); color: #000; font-weight: 800; box-shadow: 0 0 0 2px rgba(74,222,107,0.25); }
+.cal-c.booked { color: var(--border-bright); cursor: not-allowed; text-decoration: line-through; background: var(--card); }
+.cal-c.now { color: var(--green); font-weight: 800; }
+.cal-picked { margin-top: 18px; padding: 14px 16px; background: var(--card); border: 1px solid var(--border); border-radius: var(--r-sm); font-size: 13px; color: var(--light); font-weight: 500; }
+.cal-picked.has { color: var(--green); font-weight: 700; }
+.time-wrap { margin-top: 22px; }
+.time-label-top { font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--green); margin-bottom: 12px; }
+.time-slots { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
+.time-slot { padding: 11px 6px; background: var(--card); border: 1px solid var(--border-bright); border-radius: var(--r-btn); font-size: 13px; font-weight: 600; text-align: center; color: var(--light); cursor: pointer; transition: all 0.15s; }
+.time-slot:hover { border-color: var(--green); color: var(--green); }
+.time-slot.sel { background: var(--green); color: #000; border-color: var(--green); font-weight: 800; }
+.time-slot.gone { color: var(--border-bright); cursor: not-allowed; background: transparent; }
+.cal-note { font-size: 11px; color: var(--grey); margin-top: 16px; line-height: 1.6; }
+
+/* FORM */
+.form-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); padding: 38px; }
+.form-title { font-size: 26px; font-weight: 900; letter-spacing: -0.03em; margin-bottom: 6px; color: var(--white); }
+.form-sub { font-size: 14px; color: var(--light); margin-bottom: 28px; font-weight: 500; }
+.fr { margin-bottom: 13px; }
+.fl { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--grey); margin-bottom: 7px; }
+.fi, .fs { width: 100%; background: var(--card); border: 1px solid var(--border-bright); border-radius: var(--r-sm); color: var(--white); font-family: 'Inter', sans-serif; font-size: 14px; padding: 13px 16px; outline: none; transition: border-color 0.2s; appearance: none; -webkit-appearance: none; }
+.fi:focus, .fs:focus { border-color: var(--green); }
+.fi::placeholder { color: var(--grey); }
+.fs { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M1 1l4 4 4-4' stroke='%23B5B5B5' stroke-width='1.5' fill='none'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 15px center; }
+.fs option { background: var(--surface); color: var(--white); }
+.fbtn { width: 100%; background: var(--green); color: #000; font-family: 'Inter', sans-serif; font-size: 14px; font-weight: 700; letter-spacing: 0.02em; padding: 18px; border: none; border-radius: var(--r-btn); cursor: pointer; margin-top: 8px; transition: background 0.2s; text-transform: none; }
+.fbtn:hover { background: var(--green-bright); }
+.fnote { font-size: 12px; color: var(--light); text-align: center; margin-top: 12px; line-height: 1.6; }
+.sbox { display: none; text-align: center; padding: 40px 12px; }
+.sbox.on { display: block; }
+.scheck { width: 68px; height: 68px; border-radius: 50%; background: var(--green); color: #000; border: 1px solid var(--green); display: flex; align-items: center; justify-content: center; font-size: 30px; font-weight: 900; margin: 0 auto 20px; }
+.sh { font-size: 24px; font-weight: 900; letter-spacing: -0.02em; margin-bottom: 10px; color: var(--white); }
+.sp { font-size: 14px; color: var(--light); line-height: 1.7; }
+.sp a { color: var(--green); font-weight: 700; }
+.redirect-note { margin-top: 20px; font-size: 13px; color: var(--grey); }
+
+/* CONTACT */
+.contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 48px; }
+.contact-card { padding: 44px 36px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r); transition: all 0.2s; }
+.contact-card:hover { background: var(--card); transform: translateY(-3px); border-color: var(--green); }
+
+.contact-type { font-size: 11px; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--green); margin-bottom: 10px; }
+.contact-val { font-size: 18px; font-weight: 900; margin-bottom: 6px; color: var(--white); }
+.contact-link { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--white); text-decoration: none; margin-top: 14px; transition: all 0.2s; border: 1px solid var(--border-bright); border-radius: var(--r-btn); padding: 10px 22px; font-weight: 600; }
+.contact-link:hover { background: var(--green); color: #000; border-color: var(--green); }
+
+/* FAQ */
+.faq-inner { max-width: 640px; margin-top: 44px; }
+.faq-item { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-sm); margin-bottom: 10px; padding: 0 26px; transition: border-color 0.2s; }
+.faq-q { width: 100%; background: none; border: none; color: var(--white); font-family: 'Inter', sans-serif; font-size: 15px; font-weight: 700; text-align: left; padding: 20px 0; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 14px; transition: color 0.2s; }
+.faq-q:hover { color: var(--green); }
+.faq-plus { font-size: 20px; font-weight: 300; color: var(--green); flex-shrink: 0; transition: transform 0.3s; }
+.faq-item.open .faq-plus { transform: rotate(45deg); }
+.faq-a { font-size: 14px; color: var(--light); line-height: 1.75; max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; font-weight: 500; }
+.faq-item.open .faq-a { max-height: 140px; padding-bottom: 20px; }
+
+/* FINAL */
+.final-sec { position: relative; padding: 120px 24px; text-align: center; max-width: 1320px; margin: 64px auto 24px; background: var(--surface); color: var(--white); border: 1px solid var(--border); border-radius: calc(var(--r) * 1.5); overflow: hidden; }
+.final-sec > * { position: relative; z-index: 1; }
+.final-h { font-size: clamp(46px, 6.5vw, 90px); font-weight: 900; letter-spacing: -0.05em; line-height: 0.92; margin-bottom: 24px; }
+.final-h em { font-style: normal; color: var(--green); font-weight: 900; }
+.final-sub { font-size: 16px; color: var(--light); max-width: 400px; margin: 0 auto 44px; line-height: 1.75; font-weight: 500; }
+
+/* FOOTER */
+footer { padding: 36px 24px 44px; display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--grey); max-width: 1320px; margin: 0 auto; border-top: 1px solid var(--border); font-weight: 500; }
+.flogo { font-size: 16px; font-weight: 800; color: var(--white); }
+.flogo span { font-weight: 300; color: var(--green); }
+
+/* MOBILE */
+
+/* EDIT PACK BOOKING */
+.editbook-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; margin-top: 52px; align-items: start; }
+.editbook-info { padding-top: 20px; }
+
+/* TABLET */
+@media (max-width: 1024px) {
+  nav { width: calc(100% - 24px); padding: 0 8px 0 20px; height: 56px; }
+  .nav-right { gap: 18px; }
+  .nav-right .nav-link { display: none; }
+  .hero { grid-template-columns: 1fr; padding: 84px 14px 14px; gap: 14px; }
+  .hero-left { padding: 48px 32px; }
+  .hero-right { height: 80vw; max-height: 540px; }
+  .stats { grid-template-columns: repeat(2, 1fr); gap: 12px; padding: 0 14px; margin-top: 12px; }
+  .wrap { padding: 0 18px; }
+  section { padding: 64px 0 0; }
+  .shoot-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .how-grid { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pkg-nums { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .pkg-body { grid-template-columns: 1fr; gap: 32px; }
+  .price-card { position: static; }
+  .book-layout { grid-template-columns: 1fr; gap: 20px; }
+  .editbook-layout { grid-template-columns: 1fr; gap: 32px; }
+  .contact-grid { grid-template-columns: 1fr; gap: 12px; }
+  .final-sec { margin: 48px 14px 14px; padding: 84px 28px; }
+}
+
+/* MOBILE */
+@media (max-width: 720px) {
+  /* NAV */
+  nav { width: calc(100% - 12px); padding: 0 6px 0 14px; height: 50px; border-radius: 100px; top: 8px; }
+  .logo { font-size: 13px; letter-spacing: -0.01em; }
+  .nav-cta { font-size: 11px; padding: 9px 16px; font-weight: 700; }
+
+  /* HERO */
+  .hero { padding: 64px 10px 10px; gap: 10px; min-height: auto; }
+  .hero-left { padding: 40px 24px 44px; }
+  .hero-right { height: 95vw; max-height: 480px; border-radius: 20px; }
+  .eyebrow { font-size: 10px; letter-spacing: 0.15em; margin-bottom: 22px; }
+  .eyebrow::before { width: 14px; }
+  .h1 { font-size: 48px; line-height: 0.88; }
+  .h1-thin { font-size: 48px; line-height: 0.88; margin-bottom: 24px; }
+  .hero-desc { font-size: 15px; margin-bottom: 26px; max-width: 100%; line-height: 1.65; font-weight: 500; }
+  .pills { gap: 6px; margin-bottom: 28px; }
+  .pill { font-size: 10px; padding: 6px 12px; letter-spacing: 0.04em; }
+  .hero-btns { flex-direction: column; gap: 8px; width: 100%; }
+  .hero-btns a { width: 100%; text-align: center; padding: 16px 24px; font-size: 12px; }
+  .hero-cap { bottom: 10px; left: 10px; right: 10px; padding: 14px 16px; border-radius: 10px; }
+  .hc-name { font-size: 16px; }
+  .hc-role { font-size: 12px; }
+  .hc-link { font-size: 11px; }
+
+  /* STATS */
+  .stats { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 0 10px; margin-top: 8px; }
+  .sc { padding: 22px 18px; border-radius: 14px; }
+  .sc-n { font-size: 32px; }
+  .sc-l { font-size: 10px; letter-spacing: 0.08em; }
+
+  /* GENERAL SECTIONS */
+  .wrap { padding: 0 14px; }
+  section { padding: 56px 0 0; }
+  .sec-label { font-size: 10px; letter-spacing: 0.18em; margin-bottom: 14px; }
+  .sec-label::before { width: 14px; }
+  .sec-h { font-size: 34px; line-height: 1; letter-spacing: -0.03em; }
+
+  /* WORK / VIDEO STRIP */
+  .scroll-hint { font-size: 11px; margin-top: 8px; }
+  .vid-strip-wrap { margin-top: 24px; margin-left: -14px; margin-right: -14px; padding-left: 14px; padding-right: 14px; }
+  .vid-strip { gap: 10px; }
+  .vid-card { width: 165px; border-radius: 14px; }
+  .ig-link-wrap { margin-top: 22px; gap: 8px; padding: 0 4px; }
+  .ig-link { font-size: 12px; padding: 11px 18px; }
+  .ig-sub { font-size: 11px; margin-top: 12px; padding: 0 16px; }
+
+  /* WHAT WE SHOOT */
+  .shoot-grid { grid-template-columns: 1fr; gap: 10px; margin-top: 28px; }
+  .shoot-card { padding: 28px 22px; border-radius: 14px; }
+  .shoot-num { font-size: 11px; margin-bottom: 12px; }
+  .shoot-t { font-size: 17px; }
+  .shoot-d { font-size: 13px; line-height: 1.65; }
+
+  /* PACKAGE */
+  .pkg-nums { grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 28px; margin-bottom: 28px; }
+  .pnc { padding: 22px 18px; border-radius: 14px; }
+  .pnc-n { font-size: 36px; }
+  .pnc-l { font-size: 10px; letter-spacing: 0.08em; }
+  .pkg-body { gap: 24px; }
+  .pkg-list li { font-size: 14px; padding: 13px 0; line-height: 1.55; }
+  .price-card { padding: 28px 22px; border-radius: 14px; }
+  .pc-title { font-size: 18px; }
+  .pc-price { font-size: 48px; }
+  .pc-per { margin-bottom: 24px; }
+  .pc-row { padding: 10px 0; font-size: 12px; }
+  .pc-btn { padding: 15px; font-size: 12px; margin-top: 22px; }
+
+  /* EDIT PACK BOOKING */
+  .editbook-layout { grid-template-columns: 1fr; gap: 22px; margin-top: 28px; }
+  .editbook-info { padding-top: 0; }
+
+  /* HOW IT WORKS */
+  .how-grid { grid-template-columns: 1fr; gap: 8px; margin-top: 28px; }
+  .how-card { padding: 22px 20px; display: grid; grid-template-columns: 54px 1fr; gap: 14px; align-items: center; border-radius: 14px; }
+  .how-n { font-size: 32px; margin-bottom: 0; }
+  .how-t { font-size: 14px; margin-bottom: 4px; }
+  .how-d { font-size: 12px; line-height: 1.55; }
+
+  /* BOOKING */
+  .book-layout { grid-template-columns: 1fr; gap: 14px; margin-top: 28px; }
+  .cal-wrap { padding: 20px 16px; border-radius: 14px; }
+  .cal-mname { font-size: 15px; }
+  .cal-btn { width: 30px; height: 30px; font-size: 11px; }
+  .cal-c { font-size: 12px; }
+  .cal-cells { gap: 2px; }
+  .cal-wd { font-size: 9px; padding: 4px 0; }
+  .time-slots { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .time-slot { padding: 13px 6px; font-size: 13px; }
+  .time-label-top { font-size: 10px; }
+  .cal-note { font-size: 10px; line-height: 1.5; }
+  .form-card { padding: 24px 20px; border-radius: 14px; }
+  .form-title { font-size: 20px; }
+  .form-sub { font-size: 13px; margin-bottom: 20px; }
+  .fl { font-size: 10px; }
+  .fi, .fs { font-size: 16px; padding: 13px 14px; border-radius: 10px; }
+  .fbtn { padding: 16px; font-size: 13px; margin-top: 4px; }
+  .fnote { font-size: 11px; line-height: 1.5; }
+
+  /* CONTACT */
+  .contact-grid { grid-template-columns: 1fr; gap: 8px; margin-top: 28px; }
+  .contact-card { padding: 24px 22px; border-radius: 14px; }
+  .contact-type { font-size: 10px; margin-bottom: 6px; }
+  .contact-val { font-size: 16px; }
+  .contact-link { font-size: 12px; padding: 9px 18px; }
+
+  /* FAQ */
+  .faq-inner { margin-top: 24px; }
+  .faq-item { padding: 0 18px; border-radius: 12px; margin-bottom: 8px; }
+  .faq-q { font-size: 14px; padding: 18px 0; }
+  .faq-a { font-size: 13px; line-height: 1.7; }
+  .faq-item.open .faq-a { max-height: 240px; padding-bottom: 18px; }
+
+  /* FINAL */
+  .final-sec { margin: 28px 10px 10px; padding: 56px 22px; border-radius: 22px; }
+  .final-h { font-size: 40px; line-height: 0.92; margin-bottom: 16px; }
+  .final-sub { font-size: 14px; margin-bottom: 28px; max-width: 280px; }
+  .final-sec .btn-w { font-size: 12px; padding: 15px 36px; }
+
+  /* FOOTER */
+  footer { flex-direction: column; gap: 6px; text-align: center; padding: 22px 14px 28px; font-size: 11px; line-height: 1.6; }
+  .flogo { font-size: 13px; }
+
+  /* SUCCESS BOX */
+  .scheck { width: 56px; height: 56px; font-size: 24px; margin-bottom: 14px; }
+  .sh { font-size: 18px; }
+  .sp { font-size: 13px; line-height: 1.7; }
+  .sbox { padding: 32px 16px; }
+}
+
+/* SMALL PHONES */
+@media (max-width: 380px) {
+  nav { padding: 0 4px 0 12px; }
+  .logo { font-size: 12px; }
+  .nav-cta { font-size: 10px; padding: 8px 13px; }
+  .h1 { font-size: 42px; }
+  .h1-thin { font-size: 42px; }
+  .sec-h { font-size: 30px; }
+  .final-h { font-size: 36px; }
+  .pnc-n { font-size: 30px; }
+  .pc-price { font-size: 42px; }
+  .vid-card { width: 145px; }
+  .time-slots { gap: 5px; }
+  .time-slot { padding: 12px 4px; font-size: 12px; }
+  .hero-left { padding: 36px 20px 40px; }
+  .pkg-list li { font-size: 13px; padding: 12px 0; }
+}
+
+/* 3D CAMERA */
+#cameraScene {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+  will-change: transform;
+}
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  #cameraScene { display: none !important; }
+}
+@media (max-width: 1100px) {
+  #cameraScene {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.55;
+  will-change: transform;
+}
+@media (max-width: 900px), (hover: none) and (pointer: coarse) {
+  #cameraScene { display: none !important; }
+}
+}
+
+</style>
+</head>
+<body>
+
+<!-- 3D CAMERA SCROLL -->
+<div id="cameraScene"></div>
+
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Binson<span>SR</span></div>
+  <div class="nav-right">
+    <a href="#work" class="nav-link">Work</a>
+    <a href="#package" class="nav-link">THE 4x4</a>
+    <a href="#editpack" class="nav-link">Edit Pack</a>
+    <a href="#contact" class="nav-link">Contact</a>
+    <a href="#booking" class="nav-cta">Book</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="eyebrow">Production Head · Generate Media · Dubai</div>
+    <div class="h1">Binson</div>
+    <div class="h1-thin">SR</div>
+    <p class="hero-desc">Cinematic real estate films for Dubai's top agents, agencies, and developers.</p>
+    <div class="pills">
+      <span class="pill">4 Years in Dubai</span>
+      <span class="pill">50+ Agencies</span>
+      <span class="pill">100+ Agents</span>
+      <span class="pill">99+ Projects</span>
+    </div>
+    <div class="hero-btns">
+      <a href="#package" class="btn-w">Explore 4x4 Package</a>
+      <a href="#editpack" class="btn-g">Explore Edit Pack</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img src="assets/binson.png" alt="Binson SR" class="hero-photo">
+    <div class="hero-cap">
+      <div class="hc-name">Binson SR</div>
+      <div class="hc-role">Production Head · Generate Media</div>
+      <div class="hc-links">
+        <a href="https://wa.me/971521768026" target="_blank" class="hc-link">WhatsApp</a>
+        <a href="mailto:binsonsr224@gmail.com" class="hc-link">Email</a>
+        <a href="https://www.instagram.com/binsonsr/" target="_blank" class="hc-link">@binsonsr</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="sc"><div class="sc-n">4</div><div class="sc-l">Years in Dubai</div></div>
+  <div class="sc"><div class="sc-n">50+</div><div class="sc-l">Agencies</div></div>
+  <div class="sc"><div class="sc-n">100+</div><div class="sc-l">Agents</div></div>
+  <div class="sc"><div class="sc-n">99+</div><div class="sc-l">Projects</div></div>
+</div>
+
+<!-- WORK -->
+<section id="work">
+  <div class="wrap">
+    <div class="sec-label">Portfolio</div>
+    <div class="sec-h">Recent <em>Work</em></div>
+    <p class="scroll-hint">Drag to scroll →</p>
+    <div class="vid-strip-wrap" id="vidStrip">
+      <div class="vid-strip">
+        <div class="vid-card"><video src="assets/v0.mp4" autoplay loop muted playsinline></video><div class="vid-overlay"></div></div>
+        <div class="vid-card"><video src="assets/v1.mp4" autoplay loop muted playsinline></video><div class="vid-overlay"></div></div>
+        <div class="vid-card"><video src="assets/v2.mp4" autoplay loop muted playsinline></video><div class="vid-overlay"></div></div>
+        <div class="vid-card"><video src="assets/v3.mp4" autoplay loop muted playsinline></video><div class="vid-overlay"></div></div>
+        <div class="vid-card"><video src="assets/v4.mp4" autoplay loop muted playsinline></video><div class="vid-overlay"></div></div>
+        <div class="vid-card"><video src="assets/v5.mp4" autoplay loop muted playsinline></video><div class="vid-overlay"></div></div>
+        <div class="vid-card"><video src="assets/v6.mp4" autoplay loop muted playsinline></video><div class="vid-overlay"></div></div>
+        <div class="vid-card"><video src="assets/v7.mp4" autoplay loop muted playsinline></video><div class="vid-overlay"></div></div>
+        <div class="vid-card"><video src="assets/v8.mp4" autoplay loop muted playsinline></video><div class="vid-overlay"></div></div>
+      </div>
+    </div>
+    <div class="ig-link-wrap">
+      <a href="https://www.instagram.com/binsonsr/" target="_blank" class="ig-link">@binsonsr</a>
+      <a href="https://www.instagram.com/generate.dubai/" target="_blank" class="ig-link">@generate.dubai</a>
+      <a href="https://www.instagram.com/bardia.namin/" target="_blank" class="ig-link">@bardia.namin</a>
+    </div>
+    <p class="ig-sub">See the full body of work across all three pages</p>
+  </div>
+</section>
+
+<!-- WHAT WE SHOOT -->
+<section>
+  <div class="wrap">
+    <div class="sec-label">Content Types</div>
+    <div class="sec-h">What we <em>Shoot</em></div>
+    <div class="shoot-grid">
+      <div class="shoot-card"><span class="shoot-num">01</span><div class="shoot-t">Apartment Videos</div><div class="shoot-d">Full cinematic walkthroughs of apartments and units. Shot on location, delivered ready to post.</div></div>
+      <div class="shoot-card"><span class="shoot-num">02</span><div class="shoot-t">Sales Centre & Mockups</div><div class="shoot-d">Agent presenting the building model, floor plans, and off-plan projects at the sales centre.</div></div>
+      <div class="shoot-card"><span class="shoot-num">03</span><div class="shoot-t">Personal Branding</div><div class="shoot-d">Talking head videos, market takes, and agent intro reels. Build your name in Dubai real estate.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGE -->
+<section id="package">
+  <div class="wrap">
+    <div class="sec-label">Exclusive Package</div>
+    <div class="sec-h">THE 4x4 <em>Package</em></div>
+    <div class="pkg-nums">
+      <div class="pnc"><div class="pnc-n">4</div><div class="pnc-l">Videos per shoot</div></div>
+      <div class="pnc"><div class="pnc-n">4</div><div class="pnc-l">Hours on location</div></div>
+      <div class="pnc"><div class="pnc-n">16</div><div class="pnc-l">Videos per month</div></div>
+      <div class="pnc"><div class="pnc-n">7</div><div class="pnc-l">Day delivery</div></div>
+    </div>
+    <div class="pkg-body">
+      <ul class="pkg-list">
+        <li>1 shoot day per week, 9am to 5pm, on location with you</li>
+        <li>4 videos per shoot — each 1 min 30 seconds</li>
+        <li>Full editing, colour grade and delivery included</li>
+        <li>All videos delivered to your Google Drive within 7 days</li>
+        <li>3 revision rounds per video included</li>
+        <li>Reschedule within the same month if you cancel</li>
+        <li>Pay monthly. Cancel any month. No contracts.</li>
+      </ul>
+      <div class="price-card">
+        <div class="pc-tag">Monthly Retainer</div>
+        <div class="pc-title">THE 4x4 PACKAGE</div>
+        <div class="pc-price">6,499</div>
+        <div class="pc-per">AED per month</div>
+        <div class="pc-row"><span class="pc-lbl">Shoot days / month</span><span class="pc-val">4 days</span></div>
+        <div class="pc-row"><span class="pc-lbl">Videos / shoot day</span><span class="pc-val">4 videos</span></div>
+        <div class="pc-row"><span class="pc-lbl">Total videos / month</span><span class="pc-val">16 videos</span></div>
+        <div class="pc-row"><span class="pc-lbl">Video length</span><span class="pc-val">1 min 30 sec</span></div>
+        <div class="pc-row"><span class="pc-lbl">Revisions per video</span><span class="pc-val">3 rounds</span></div>
+        <div class="pc-row"><span class="pc-lbl">Delivery</span><span class="pc-val">Within 7 days</span></div>
+        <div class="pc-row"><span class="pc-lbl">Contract</span><span class="pc-val">Cancel anytime</span></div>
+        <a href="#booking" class="pc-btn">Book</a>
+        <p class="pc-note">Pick your shoot day · Then pay securely</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 4x4 EDIT PACK -->
+<section id="editpack">
+  <div class="wrap">
+    <div class="sec-label">Editing Only</div>
+    <div class="sec-h">THE 4x4 <em>Edit Pack</em></div>
+    <div class="pkg-nums">
+      <div class="pnc"><div class="pnc-n">4</div><div class="pnc-l">Videos per week</div></div>
+      <div class="pnc"><div class="pnc-n">16</div><div class="pnc-l">Videos per month</div></div>
+      <div class="pnc"><div class="pnc-n">250</div><div class="pnc-l">AED per video</div></div>
+      <div class="pnc"><div class="pnc-n">7</div><div class="pnc-l">Day delivery</div></div>
+    </div>
+    <div class="pkg-body">
+      <ul class="pkg-list">
+        <li>You shoot. We edit. 4 fully edited videos per week, 16 per month.</li>
+        <li>1 minute 30 second Instagram Reels — secondary projects, sales centre videos, personal branding.</li>
+        <li>You drop your raw clips into a shared Google Drive folder.</li>
+        <li>Full edit, colour grade, music and captions included.</li>
+        <li>Simple AI edits added on top of the existing edits — no extra charge.</li>
+        <li>Delivered to your Google Drive within 7 days from upload day.</li>
+        <li>3 revision rounds per video.</li>
+        <li>Pay monthly. Cancel any month. No contracts.</li>
+      </ul>
+      <div class="price-card">
+        <div class="pc-tag">Monthly Editing</div>
+        <div class="pc-title">THE 4x4 EDIT PACK</div>
+        <div class="pc-price">4,000</div>
+        <div class="pc-per">AED per month</div>
+        <div class="pc-row"><span class="pc-lbl">Videos / week</span><span class="pc-val">4 videos</span></div>
+        <div class="pc-row"><span class="pc-lbl">Total / month</span><span class="pc-val">16 videos</span></div>
+        <div class="pc-row"><span class="pc-lbl">Cost per video</span><span class="pc-val">250 AED</span></div>
+        <div class="pc-row"><span class="pc-lbl">Video length</span><span class="pc-val">1 min 30 sec</span></div>
+        <div class="pc-row"><span class="pc-lbl">Revisions</span><span class="pc-val">3 rounds</span></div>
+        <div class="pc-row"><span class="pc-lbl">Delivery</span><span class="pc-val">7 days from upload</span></div>
+        <div class="pc-row"><span class="pc-lbl">Contract</span><span class="pc-val">Cancel anytime</span></div>
+        <a href="#editbook" class="pc-btn">Book Edit Pack</a>
+        <p class="pc-note">You upload to Google Drive. We deliver.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDIT PACK BOOKING -->
+<section id="editbook">
+  <div class="wrap">
+    <div class="sec-label">Quick Sign-Up</div>
+    <div class="sec-h">Sign Up for <em>Edit Pack</em></div>
+    <div class="editbook-layout">
+      <div class="editbook-info">
+        <ul class="pkg-list" style="margin-top: 32px;">
+          <li>Fill your details and pay.</li>
+          <li>We send you the Google Drive folder link.</li>
+          <li>You upload your raw clips.</li>
+          <li>16 fully edited videos delivered every month.</li>
+        </ul>
+      </div>
+      <div class="form-card">
+        <div id="editFormWrap">
+          <div class="form-title">Get started</div>
+          <p class="form-sub">Quick details. Pay. We send you the upload folder.</p>
+          <div class="fr"><label class="fl">Full Name</label><input type="text" class="fi" id="eN" placeholder="Your full name"></div>
+          <div class="fr"><label class="fl">Phone</label><input type="tel" class="fi" id="eP" placeholder="+971 50 000 0000"></div>
+          <div class="fr"><label class="fl">Email</label><input type="email" class="fi" id="eE" placeholder="you@email.com"></div>
+          <div class="fr"><label class="fl">Agency</label><input type="text" class="fi" id="eA" placeholder="Your company name"></div>
+          <div class="fr"><label class="fl">Content Notes</label><input type="text" class="fi" id="eNotes" placeholder="What kind of content? (optional)"></div>
+          <button class="fbtn" onclick="doEditSubmit()">Sign Up & Pay</button>
+          <p class="fnote">Details go to Binson, then secure payment. Google Drive folder shared within 24h.</p>
+        </div>
+        <div class="sbox" id="editSbox">
+          <div class="scheck">✓</div>
+          <div class="sh">You're In</div>
+          <p class="sp">Taking you to secure payment now…<br>We'll send your Google Drive folder within 24 hours.</p>
+          <p class="redirect-note">If nothing happens, <a href="https://pay.ziina.com/binsonsr4x4pack/nMk-ksKFh?source=app" id="editManualPayLink">click here to pay</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="wrap">
+    <div class="sec-label">The Process</div>
+    <div class="sec-h">How it <em>Works</em></div>
+    <div class="how-grid">
+      <div class="how-card"><div class="how-n">01</div><div class="how-t">Book your day</div><div class="how-d">Pick a date and time from the calendar. Mon to Fri, 9am to 5pm. Fill in your details.</div></div>
+      <div class="how-card"><div class="how-n">02</div><div class="how-t">Pay securely</div><div class="how-d">After booking you go straight to the secure payment page to confirm your first month.</div></div>
+      <div class="how-card"><div class="how-n">03</div><div class="how-t">We come to you</div><div class="how-d">We show up on location and shoot 4 complete videos in 4 hours. Fully directed.</div></div>
+      <div class="how-card"><div class="how-n">04</div><div class="how-t">Delivered in 7 days</div><div class="how-d">All 4 videos in your Google Drive within a week. Post and repeat every week.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="wrap">
+    <div class="sec-label">Schedule — Mon to Fri · 9am to 5pm</div>
+    <div class="sec-h">Book your <em>Shoot Day</em></div>
+    <div class="book-layout">
+      <div class="cal-wrap">
+        <div class="cal-head">
+          <div class="cal-mname" id="calLabel">June 2026</div>
+          <div class="cal-btns">
+            <button class="cal-btn" onclick="moveM(-1)">&#8592;</button>
+            <button class="cal-btn" onclick="moveM(1)">&#8594;</button>
+          </div>
+        </div>
+        <div class="cal-wdays">
+          <div class="cal-wd">Mo</div><div class="cal-wd">Tu</div><div class="cal-wd">We</div>
+          <div class="cal-wd">Th</div><div class="cal-wd">Fr</div><div class="cal-wd">Sa</div><div class="cal-wd">Su</div>
+        </div>
+        <div class="cal-cells" id="calCells"></div>
+        <div class="cal-picked" id="calPicked">Step 1 — pick a date above</div>
+        <div class="time-wrap" id="timeWrap" style="display:none;">
+          <div class="time-label-top">Step 2 — pick a start time</div>
+          <div class="time-slots" id="timeSlots">
+            <div class="time-slot" data-time="9:00 AM" onclick="pickTime(this,'9:00 AM')">9:00 AM</div>
+            <div class="time-slot" data-time="10:00 AM" onclick="pickTime(this,'10:00 AM')">10:00 AM</div>
+            <div class="time-slot" data-time="11:00 AM" onclick="pickTime(this,'11:00 AM')">11:00 AM</div>
+            <div class="time-slot" data-time="12:00 PM" onclick="pickTime(this,'12:00 PM')">12:00 PM</div>
+          </div>
+          <p class="cal-note">Each shoot is 4 hours. 1 booking per client per week. Mon–Fri only.</p>
+        </div>
+      </div>
+      <div class="form-card">
+        <div id="formWrap">
+          <div class="form-title">Confirm your booking</div>
+          <p class="form-sub">Fill this in, hit Book, and you'll be taken to the payment page.</p>
+          <div class="fr">
+            <label class="fl">Selected Date & Time</label>
+            <div class="cal-picked has" id="formDateTime" style="background:var(--card); border-color:var(--border-bright);">Pick a date and time first</div>
+          </div>
+          <div class="fr"><label class="fl">Full Name</label><input type="text" class="fi" id="fN" placeholder="Your full name"></div>
+          <div class="fr"><label class="fl">Phone</label><input type="tel" class="fi" id="fP" placeholder="+971 50 000 0000"></div>
+          <div class="fr"><label class="fl">Email</label><input type="email" class="fi" id="fE" placeholder="you@email.com"></div>
+          <div class="fr"><label class="fl">Agency</label><input type="text" class="fi" id="fA" placeholder="Your company name"></div>
+          <div class="fr">
+            <label class="fl">What are we shooting?</label>
+            <select class="fs" id="fT">
+              <option value="" disabled selected>Select content type</option>
+              <option>Apartment Walkthrough</option>
+              <option>Sales Centre / Mockup</option>
+              <option>Personal Branding</option>
+              <option>Mix of the above</option>
+            </select>
+          </div>
+          <div class="fr"><label class="fl">Location / Address</label><input type="text" class="fi" id="fL" placeholder="Where are we shooting?"></div>
+          <button class="fbtn" onclick="doSubmit()">Book</button>
+          <p class="fnote">Your details are confirmed instantly. You'll be taken to secure payment next.</p>
+        </div>
+        <div class="sbox" id="sbox">
+          <div class="scheck">✓</div>
+          <div class="sh">Booking Sent</div>
+          <p class="sp">Your booking is confirmed.<br>Taking you to the payment page now…</p>
+          <p class="redirect-note">If nothing happens, <a href="YOUR_PAYMENT_LINK_HERE" id="manualPayLink" style="color:var(--white);">click here to pay</a>.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-label">Get in Touch</div>
+    <div class="sec-h">Contact <em>Binson</em></div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-type">WhatsApp</div>
+        <div class="contact-val">+971 52 176 8026</div>
+        <a href="https://wa.me/971521768026" target="_blank" class="contact-link">Message on WhatsApp ↗</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-type">Email</div>
+        <div class="contact-val">binsonsr224@gmail.com</div>
+        <a href="mailto:binsonsr224@gmail.com" class="contact-link">Send an Email ↗</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-type">Instagram</div>
+        <div class="contact-val">@binsonsr</div>
+        <a href="https://www.instagram.com/binsonsr/" target="_blank" class="contact-link">DM on Instagram ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-label">FAQ</div>
+    <div class="sec-h">Questions</div>
+    <div class="faq-inner">
+      <div class="faq-item">
+        <button class="faq-q" onclick="tog(this)">How does booking and payment work? <span class="faq-plus">+</span></button>
+        <div class="faq-a">Pick your shoot day and time, fill in your details, hit Book. Your booking is sent to Binson and you're taken straight to the secure payment page to confirm your first month.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="tog(this)">What if I need to cancel a shoot day? <span class="faq-plus">+</span></button>
+        <div class="faq-a">You can reschedule within the same month on the next available weekday. If no slots are left that month, the day is lost.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="tog(this)">Can I book more than 1 day per week? <span class="faq-plus">+</span></button>
+        <div class="faq-a">No. The 4x4 Package includes 1 shoot day per week per client.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="tog(this)">When do I get my videos? <span class="faq-plus">+</span></button>
+        <div class="faq-a">All 4 videos delivered to your Google Drive within 7 days from shoot day.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="tog(this)">Do you come to my location? <span class="faq-plus">+</span></button>
+        <div class="faq-a">Yes. We come to the property, sales centre, or anywhere in Dubai. Just enter the address when booking.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section class="final-sec">
+  <div class="final-h">16 Videos.<br><em>Every Month.</em></div>
+  <p class="final-sub">While other agents post twice a month, yours goes out every single week.</p>
+  <a href="#booking" class="btn-w" id="finalBtn">Book</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="flogo">Binson<span>SR</span></div>
+  <div>Production Head · Generate Media · Dubai</div>
+  <div>6,499 AED / month · Cancel anytime</div>
+</footer>
+
+<script>
+// ====== PAYMENT LINK — SWAP THIS ONE LINE WHEN YOU HAVE YOUR STRIPE LINK ======
+const PAYMENT_LINK = 'https://pay.ziina.com/binsonsr4x4pack/QE8-HIvxQ?source=app';
+// ===============================================================================
+
+// ====== MANUALLY ADD BOOKED DATES HERE (when payment is confirmed) =============
+// Format: 'YYYY-MM-DD'  (months are 1-12, not 0-11)
+// Example:  const BOOKED_DAYS = ['2026-06-15', '2026-06-22'];
+const BOOKED_DAYS = [
+  // '2026-06-15',
+];
+// ===============================================================================
+
+// ====== OPTIONAL: AUTOMATIC REAL-TIME BOOKING SYNC (Firebase) ==================
+// To make booked dates update LIVE across all visitors automatically when a client
+// pays, uncomment this block and add your Firebase project keys. You'll need to:
+//   1. Create a free Firebase project at firebase.google.com
+//   2. Enable Firestore Database
+//   3. Paste your config below
+//   4. Connect your payment webhook (Stripe) to write to the "bookings" collection
+//
+// import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+// import { getFirestore, collection, getDocs } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+// const firebaseConfig = { apiKey: "...", authDomain: "...", projectId: "...", storageBucket: "...", messagingSenderId: "...", appId: "..." };
+// const app = initializeApp(firebaseConfig);
+// const db = getFirestore(app);
+// async function loadBookedFromFirebase() {
+//   const snap = await getDocs(collection(db, "bookings"));
+//   snap.forEach(doc => { BOOKED_DAYS.push(doc.data().date); });
+//   buildCal();
+// }
+// loadBookedFromFirebase();
+// ===============================================================================
+
+// DRAG TO SCROLL
+const strip = document.getElementById('vidStrip');
+let isDown = false, startX, scrollLeft;
+strip.addEventListener('mousedown', e => { isDown = true; strip.classList.add('grabbing'); startX = e.pageX - strip.offsetLeft; scrollLeft = strip.scrollLeft; });
+strip.addEventListener('mouseleave', () => { isDown = false; strip.classList.remove('grabbing'); });
+strip.addEventListener('mouseup', () => { isDown = false; strip.classList.remove('grabbing'); });
+strip.addEventListener('mousemove', e => { if (!isDown) return; e.preventDefault(); const x = e.pageX - strip.offsetLeft; strip.scrollLeft = scrollLeft - (x - startX) * 1.5; });
+
+// CALENDAR
+let cur = new Date(2026, 5, 1), picked = null, pickedTime = null;
+
+function fmtKey(y, m, d) {
+  return y + '-' + String(m + 1).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+}
+
+function buildCal() {
+  const y = cur.getFullYear(), m = cur.getMonth();
+  const mN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  document.getElementById('calLabel').textContent = mN[m] + ' ' + y;
+  const first = new Date(y, m, 1).getDay();
+  const off = first === 0 ? 6 : first - 1;
+  const total = new Date(y, m + 1, 0).getDate();
+  const today = new Date();
+  const g = document.getElementById('calCells');
+  g.innerHTML = '';
+  for (let i = 0; i < off; i++) { const e = document.createElement('div'); e.className = 'cal-c x'; g.appendChild(e); }
+  for (let d = 1; d <= total; d++) {
+    const el = document.createElement('div');
+    const dt = new Date(y, m, d);
+    const past = dt < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+    const dow = dt.getDay();
+    const isWeekend = dow === 0 || dow === 6;
+    const isSel = picked && dt.toDateString() === picked.toDateString();
+    const isBooked = BOOKED_DAYS.includes(fmtKey(y, m, d));
+    el.textContent = d;
+    if (isSel) el.className = 'cal-c sel';
+    else if (isBooked) { el.className = 'cal-c booked'; el.title = 'Already booked'; }
+    else if (past || isWeekend) el.className = 'cal-c gone';
+    else { el.className = 'cal-c' + (dt.toDateString() === today.toDateString() ? ' now' : ''); el.onclick = () => pickDay(y, m, d); }
+    g.appendChild(el);
+  }
+}
+
+function pickDay(y, m, d) {
+  picked = new Date(y, m, d);
+  pickedTime = null;
+  buildCal();
+  const mN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const dN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const s = dN[picked.getDay()] + ', ' + d + ' ' + mN[m] + ' ' + y;
+  const cp = document.getElementById('calPicked'); cp.textContent = s + ' — now pick a time'; cp.classList.add('has');
+  document.getElementById('timeWrap').style.display = 'block';
+  document.querySelectorAll('.time-slot').forEach(el => el.classList.remove('sel'));
+  updateForm();
+}
+
+function pickTime(el, t) {
+  document.querySelectorAll('.time-slot').forEach(s => s.classList.remove('sel'));
+  el.classList.add('sel');
+  pickedTime = t;
+  updateForm();
+  const mN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const dN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  document.getElementById('calPicked').textContent = dN[picked.getDay()] + ', ' + picked.getDate() + ' ' + mN[picked.getMonth()] + ' ' + picked.getFullYear() + ' · ' + t;
+}
+
+function updateForm() {
+  const fd = document.getElementById('formDateTime');
+  if (picked && pickedTime) {
+    const mN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+    const dN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+    fd.textContent = dN[picked.getDay()] + ', ' + picked.getDate() + ' ' + mN[picked.getMonth()] + ' ' + picked.getFullYear() + ' · ' + pickedTime;
+  } else if (picked) {
+    fd.textContent = 'Date selected — pick a time slot';
+  } else {
+    fd.textContent = 'Pick a date and time first';
+  }
+}
+
+function moveM(n) { cur.setMonth(cur.getMonth() + n); buildCal(); }
+buildCal();
+
+// FAQ
+function tog(btn) {
+  const item = btn.parentElement;
+  const was = item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(e => e.classList.remove('open'));
+  if (!was) item.classList.add('open');
+}
+
+// SUBMIT — silently sends booking email via Web3Forms, then redirects to payment
+const WEB3FORMS_KEY = '9b4f9335-c65e-42ad-b7d5-4f40bedac669';
+
+async function doSubmit() {
+  if (!picked) { alert('Please select a shoot day from the calendar.'); return; }
+  if (!pickedTime) { alert('Please select a start time.'); return; }
+  if (!document.getElementById('fN').value.trim()) { alert('Please enter your name.'); return; }
+  if (!document.getElementById('fP').value.trim()) { alert('Please enter your phone.'); return; }
+  if (!document.getElementById('fE').value.trim()) { alert('Please enter your email.'); return; }
+  if (!document.getElementById('fT').value) { alert('Please select a content type.'); return; }
+
+  const mN = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const dN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+  const dateStr = dN[picked.getDay()] + ', ' + picked.getDate() + ' ' + mN[picked.getMonth()] + ' ' + picked.getFullYear();
+  const name = document.getElementById('fN').value.trim();
+  const phone = document.getElementById('fP').value.trim();
+  const email = document.getElementById('fE').value.trim();
+  const agency = document.getElementById('fA').value.trim() || 'Not provided';
+  const type = document.getElementById('fT').value;
+  const location = document.getElementById('fL').value.trim() || 'Not provided';
+  const dateKey = picked.getFullYear() + '-' + String(picked.getMonth() + 1).padStart(2, '0') + '-' + String(picked.getDate()).padStart(2, '0');
+
+  // Show success state immediately (don't wait for email to send)
+  document.getElementById('formWrap').style.display = 'none';
+  document.getElementById('sbox').classList.add('on');
+  document.getElementById('manualPayLink').href = PAYMENT_LINK;
+
+  // Send email silently in background — client never sees this
+  const formData = new FormData();
+  formData.append('access_key', WEB3FORMS_KEY);
+  formData.append('subject', 'New 4x4 Booking — ' + name + ' · ' + dateStr + ' · ' + pickedTime);
+  formData.append('from_name', 'Binson SR Website');
+  formData.append('Name', name);
+  formData.append('Phone', phone);
+  formData.append('Email', email);
+  formData.append('Agency', agency);
+  formData.append('Shoot_Date', dateStr);
+  formData.append('Start_Time', pickedTime + ' (4 hours)');
+  formData.append('Content_Type', type);
+  formData.append('Location', location);
+  formData.append('Add_to_Google_Calendar', dateStr + ' at ' + pickedTime + ' · Client: ' + name + ' (' + phone + ')');
+  formData.append('Once_Paid_Add_To_BOOKED_DAYS', dateKey);
+
+  try {
+    await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      body: formData
+    });
+  } catch (err) {
+    // Silent fail — client still proceeds to payment
+    console.error('Booking email failed:', err);
+  }
+
+  // Redirect to payment after a moment
+  setTimeout(() => { window.location.href = PAYMENT_LINK; }, 2500);
+}
+
+// EDIT PACK SUBMIT — separate payment link, no calendar needed
+const EDIT_PACK_LINK = 'https://pay.ziina.com/binsonsr4x4pack/nMk-ksKFh?source=app';
+
+async function doEditSubmit() {
+  if (!document.getElementById('eN').value.trim()) { alert('Please enter your name.'); return; }
+  if (!document.getElementById('eP').value.trim()) { alert('Please enter your phone.'); return; }
+  if (!document.getElementById('eE').value.trim()) { alert('Please enter your email.'); return; }
+
+  const name = document.getElementById('eN').value.trim();
+  const phone = document.getElementById('eP').value.trim();
+  const email = document.getElementById('eE').value.trim();
+  const agency = document.getElementById('eA').value.trim() || 'Not provided';
+  const notes = document.getElementById('eNotes').value.trim() || 'Not provided';
+
+  document.getElementById('editFormWrap').style.display = 'none';
+  document.getElementById('editSbox').classList.add('on');
+  document.getElementById('editManualPayLink').href = EDIT_PACK_LINK;
+
+  const formData = new FormData();
+  formData.append('access_key', WEB3FORMS_KEY);
+  formData.append('subject', 'NEW EDIT PACK SIGN-UP — ' + name);
+  formData.append('from_name', 'Binson SR Website — Edit Pack');
+  formData.append('Package', 'THE 4x4 EDIT PACK (4,000 AED/month)');
+  formData.append('Name', name);
+  formData.append('Phone', phone);
+  formData.append('Email', email);
+  formData.append('Agency', agency);
+  formData.append('Content_Notes', notes);
+  formData.append('Action_Required', 'Send Google Drive folder link to client once payment is confirmed');
+
+  try {
+    await fetch('https://api.web3forms.com/submit', { method: 'POST', body: formData });
+  } catch (err) {
+    console.error('Edit pack signup email failed:', err);
+  }
+
+  setTimeout(() => { window.location.href = EDIT_PACK_LINK; }, 2500);
+}
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+
+<!-- THREE.js + 3D CAMERA SCENE -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function() {
+  const container = document.getElementById('cameraScene');
+  if (!container || !window.THREE) return;
+  // Skip 3D camera on phones/touch devices for smooth performance
+  if (window.matchMedia('(max-width: 900px), (hover: none) and (pointer: coarse)').matches) {
+    container.style.display = 'none';
+    return;
+  }
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(35, container.clientWidth / container.clientHeight, 0.1, 100);
+  camera.position.set(0, 0, 6);
+
+  const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+  renderer.setSize(container.clientWidth, container.clientHeight);
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setClearColor(0x000000, 0);
+  container.appendChild(renderer.domElement);
+
+  // LIGHTING — cinematic green-tinted rim
+  const ambient = new THREE.AmbientLight(0x1a1a1a, 0.5);
+  scene.add(ambient);
+
+  const keyLight = new THREE.DirectionalLight(0xffffff, 1.4);
+  keyLight.position.set(5, 4, 5);
+  scene.add(keyLight);
+
+  const rimLight = new THREE.DirectionalLight(0x4ade6b, 1.8);
+  rimLight.position.set(-4, 2, -3);
+  scene.add(rimLight);
+
+  const fillLight = new THREE.PointLight(0xffffff, 0.6, 10);
+  fillLight.position.set(-2, -1, 4);
+  scene.add(fillLight);
+
+  // CAMERA GROUP — pivot point for rotation
+  const cameraGroup = new THREE.Group();
+  scene.add(cameraGroup);
+
+  // MATERIALS
+  const matBlack = new THREE.MeshStandardMaterial({ color: 0x1a1a1a, roughness: 0.7, metalness: 0.3 });
+  const matDarker = new THREE.MeshStandardMaterial({ color: 0x0a0a0a, roughness: 0.5, metalness: 0.6 });
+  const matRubber = new THREE.MeshStandardMaterial({ color: 0x0d0d0d, roughness: 0.95, metalness: 0.05 });
+  const matMetal = new THREE.MeshStandardMaterial({ color: 0x3a3a3a, roughness: 0.3, metalness: 0.85 });
+  const matLensGlass = new THREE.MeshStandardMaterial({ color: 0x0a0e15, roughness: 0.05, metalness: 0.95, transparent: true, opacity: 0.9 });
+  const matLensRim = new THREE.MeshStandardMaterial({ color: 0x222222, roughness: 0.4, metalness: 0.8 });
+  const matAccentGreen = new THREE.MeshStandardMaterial({ color: 0x4ade6b, roughness: 0.4, metalness: 0.3, emissive: 0x4ade6b, emissiveIntensity: 0.4 });
+  const matRecordRed = new THREE.MeshStandardMaterial({ color: 0xff3333, emissive: 0xff3333, emissiveIntensity: 1 });
+
+  // CAMERA BODY — main block
+  const body = new THREE.Mesh(
+    new THREE.BoxGeometry(2.2, 1.5, 1.2),
+    matBlack
+  );
+  body.position.set(0, 0, 0);
+  cameraGroup.add(body);
+
+  // GRIP TEXTURE — rubber detail on front
+  const grip = new THREE.Mesh(
+    new THREE.BoxGeometry(0.5, 1.4, 0.05),
+    matRubber
+  );
+  grip.position.set(-0.8, 0, 0.625);
+  cameraGroup.add(grip);
+
+  // TOP PLATE
+  const topPlate = new THREE.Mesh(
+    new THREE.BoxGeometry(2.0, 0.15, 1.0),
+    matDarker
+  );
+  topPlate.position.set(0, 0.82, 0);
+  cameraGroup.add(topPlate);
+
+  // VIEWFINDER on top
+  const viewfinder = new THREE.Mesh(
+    new THREE.BoxGeometry(0.5, 0.35, 0.6),
+    matBlack
+  );
+  viewfinder.position.set(0.4, 1.08, -0.05);
+  cameraGroup.add(viewfinder);
+
+  const viewfinderEye = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.1, 0.1, 0.08, 24),
+    matRubber
+  );
+  viewfinderEye.rotation.x = Math.PI / 2;
+  viewfinderEye.position.set(0.4, 1.08, -0.4);
+  cameraGroup.add(viewfinderEye);
+
+  // RECORD BUTTON (red dot)
+  const recordBtn = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.06, 0.06, 0.04, 16),
+    matRecordRed
+  );
+  recordBtn.rotation.x = Math.PI / 2;
+  recordBtn.position.set(0.85, 0.92, 0.45);
+  cameraGroup.add(recordBtn);
+
+  // SHUTTER BUTTON
+  const shutter = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.09, 0.09, 0.05, 24),
+    matMetal
+  );
+  shutter.rotation.x = Math.PI / 2;
+  shutter.position.set(-0.7, 0.92, 0.45);
+  cameraGroup.add(shutter);
+
+  // DIAL on top
+  const dial = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.18, 0.18, 0.08, 32),
+    matMetal
+  );
+  dial.position.set(-0.3, 0.94, -0.1);
+  cameraGroup.add(dial);
+
+  // LENS — multi-layer realistic
+  const lensBase = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.55, 0.6, 0.3, 48),
+    matLensRim
+  );
+  lensBase.rotation.x = Math.PI / 2;
+  lensBase.position.set(0.1, -0.05, 0.75);
+  cameraGroup.add(lensBase);
+
+  const lensMid = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.52, 0.55, 0.5, 48),
+    matBlack
+  );
+  lensMid.rotation.x = Math.PI / 2;
+  lensMid.position.set(0.1, -0.05, 1.1);
+  cameraGroup.add(lensMid);
+
+  const lensRing1 = new THREE.Mesh(
+    new THREE.TorusGeometry(0.53, 0.04, 12, 36),
+    matMetal
+  );
+  lensRing1.position.set(0.1, -0.05, 1.0);
+  cameraGroup.add(lensRing1);
+
+  const lensRing2 = new THREE.Mesh(
+    new THREE.TorusGeometry(0.5, 0.04, 12, 36),
+    matMetal
+  );
+  lensRing2.position.set(0.1, -0.05, 1.25);
+  cameraGroup.add(lensRing2);
+
+  const lensFront = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.48, 0.52, 0.15, 48),
+    matLensRim
+  );
+  lensFront.rotation.x = Math.PI / 2;
+  lensFront.position.set(0.1, -0.05, 1.4);
+  cameraGroup.add(lensFront);
+
+  // LENS GLASS (the dark "eye")
+  const lensGlass = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.42, 0.42, 0.05, 48),
+    matLensGlass
+  );
+  lensGlass.rotation.x = Math.PI / 2;
+  lensGlass.position.set(0.1, -0.05, 1.475);
+  cameraGroup.add(lensGlass);
+
+  // LENS REFLECTION (subtle green tint)
+  const lensReflect = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.35, 0.35, 0.005, 48),
+    new THREE.MeshBasicMaterial({ color: 0x4ade6b, transparent: true, opacity: 0.15 })
+  );
+  lensReflect.rotation.x = Math.PI / 2;
+  lensReflect.position.set(0.1, -0.05, 1.485);
+  cameraGroup.add(lensReflect);
+
+  // GREEN ACCENT STRIP on side (matches website)
+  const accentStrip = new THREE.Mesh(
+    new THREE.BoxGeometry(0.04, 0.6, 0.5),
+    matAccentGreen
+  );
+  accentStrip.position.set(1.12, 0, 0);
+  cameraGroup.add(accentStrip);
+
+  // STRAP MOUNTS
+  for (let i = 0; i < 2; i++) {
+    const mount = new THREE.Mesh(
+      new THREE.TorusGeometry(0.07, 0.025, 8, 16),
+      matMetal
+    );
+    mount.position.set(i === 0 ? -1.15 : 1.15, 0.45, 0);
+    mount.rotation.y = Math.PI / 2;
+    cameraGroup.add(mount);
+  }
+
+  // SCREEN on back (slight glow)
+  const screen = new THREE.Mesh(
+    new THREE.BoxGeometry(1.4, 0.95, 0.04),
+    new THREE.MeshStandardMaterial({ color: 0x081218, emissive: 0x0a1a14, emissiveIntensity: 0.5, roughness: 0.2 })
+  );
+  screen.position.set(0.2, 0, -0.625);
+  cameraGroup.add(screen);
+
+  // Set initial rotation
+  cameraGroup.rotation.x = -0.1;
+  cameraGroup.rotation.y = 0.4;
+
+  // === SCROLL-DRIVEN CORNER-TO-CORNER MOTION ===
+  // Camera flies from left side to right side, then right to left, repeating
+  // smoothly down the page. Always rotates to face the viewer.
+  let target = { x: 0, y: 0, rotY: 0, rotX: 0, rotZ: 0 };
+  let current = { x: 0, y: 0, rotY: 0, rotX: 0, rotZ: 0 };
+  let scrollProgress = 0;
+
+  // Get visible world bounds at the camera's depth so we can move corner-to-corner
+  function getWorldBounds() {
+    const dist = camera.position.z;
+    const vFov = (camera.fov * Math.PI) / 180;
+    const h = 2 * Math.tan(vFov / 2) * dist;
+    const w = h * camera.aspect;
+    return { w: w * 0.42, h: h * 0.38 }; // 42% / 38% so it stays a bit inside the edges
+  }
+
+  function updateOnScroll() {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrollY = window.scrollY;
+    scrollProgress = docHeight > 0 ? Math.max(0, Math.min(1, scrollY / docHeight)) : 0;
+
+    const bounds = getWorldBounds();
+
+    // Number of left↔right sweeps from top to bottom (4 = 4 swings)
+    const sweeps = 4;
+    const phase = scrollProgress * Math.PI * sweeps;
+
+    // Smooth sine for X (corner to corner), cosine for Y (gentle up/down arc)
+    target.x = Math.sin(phase) * bounds.w;
+    target.y = Math.cos(phase * 1.6) * bounds.h * 0.6;
+
+    // Rotation always faces the direction of travel + a tilt
+    // When moving right (sin going up) → tilt right; when moving left → tilt left
+    const dir = Math.cos(phase); // derivative of sin = velocity direction
+    target.rotY = 0.3 + dir * 0.55;            // turns toward where it's going
+    target.rotX = -0.1 + Math.sin(phase * 0.7) * 0.2;
+    target.rotZ = -dir * 0.18;                  // banks like a plane
+  }
+
+  window.addEventListener('scroll', updateOnScroll, { passive: true });
+  updateOnScroll();
+
+  // RESIZE
+  function onResize() {
+    if (!container) return;
+    camera.aspect = window.innerWidth / window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+    updateOnScroll();
+  }
+  window.addEventListener('resize', onResize);
+  onResize();
+
+  // RENDER LOOP — smooth ease for buttery motion
+  const ease = 0.06;
+  function animate() {
+    requestAnimationFrame(animate);
+
+    current.x += (target.x - current.x) * ease;
+    current.y += (target.y - current.y) * ease;
+    current.rotY += (target.rotY - current.rotY) * ease;
+    current.rotX += (target.rotX - current.rotX) * ease;
+    current.rotZ += (target.rotZ - current.rotZ) * ease;
+
+    cameraGroup.position.x = current.x;
+    cameraGroup.position.y = current.y;
+    cameraGroup.rotation.x = current.rotX;
+    cameraGroup.rotation.y = current.rotY;
+    cameraGroup.rotation.z = current.rotZ;
+
+    // Subtle idle wobble so it never looks frozen at the top
+    const t = performance.now() * 0.0005;
+    cameraGroup.position.y += Math.sin(t * 1.4) * 0.04;
+    cameraGroup.rotation.x += Math.sin(t * 1.1) * 0.02;
+
+    renderer.render(scene, camera);
+  }
+  animate();
+})();
+</script>
+
+</body>
+</html>
